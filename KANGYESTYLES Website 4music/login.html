@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Kangyestyles Music</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* Your original styles */
+    :root {
+      --primary: linear-gradient(45deg, #ff4d4d, #ff9900);
+      --secondary: #2d2d2d;
+      --accent: #1db954;
+      --dark: #121212;
+      --light: #ffffff;
+      --text-secondary: #aaaaaa;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url('images/ai-generated-8579170.jpg') no-repeat center center/cover;
+      background-size: cover;
+      position: relative;
+      color: var(--light);
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: var(--secondary);
+      border-radius: 10px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-card h2 {
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .login-form input[type="email"],
+    .login-form input[type="password"] {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 25px;
+      border: 2px solid transparent;
+      background: #1e1e1e;
+      color: var(--light);
+      transition: border 0.3s ease;
+    }
+
+    .login-form input[type="email"]:focus,
+    .login-form input[type="password"]:focus {
+      outline: none;
+      border: 2px solid var(--accent);
+    }
+
+    .login-form button {
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: 25px;
+      background: var(--accent);
+      color: var(--light);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .login-form button:hover {
+      transform: scale(1.05);
+    }
+
+    .extra-links {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .extra-links a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Social Login Section */
+    .social-login {
+      margin: 1.5rem 0;
+    }
+
+    .or-divider {
+      display: flex;
+      align-items: center;
+      margin: 1.5rem 0;
+      color: var(--text-secondary);
+    }
+
+    .or-divider::before,
+    .or-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid var(--text-secondary);
+    }
+
+    .or-divider span {
+      padding: 0 1rem;
+      font-size: 0.9rem;
+    }
+
+    .social-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .social-btn {
+      padding: 0.5rem;
+      border: none;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      color: var(--light);
+      font-size: 0.9rem;
+    }
+
+    .social-btn:hover {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+    .social-btn i {
+      font-size: 1rem;
+    }
+
+    /* Colorful social buttons */
+    .social-btn.google { background: #db4437; }
+    .social-btn.microsoft { background: #00a1f1; }
+    .social-btn.tiktok { background: #000000; }
+    .social-btn.facebook { background: #1877f2; }
+    .social-btn.instagram { 
+      background: linear-gradient(45deg, #405de6, #833ab4, #c13584, #e1306c, #fd1d1d);
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--primary);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      color: var(--light);
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.05);
+    }
+
+    /* Light Mode Styles */
+    .light-mode {
+      --dark: #ffffff;
+      --light: #121212;
+      --secondary: #f0f0f0;
+      background: #f0f0f0;
+    }
+
+    .light-mode body {
+      color: var(--light);
+    }
+
+    .light-mode .login-card {
+      background: var(--secondary);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="theme-toggle">Toggle Theme</button>
+  <div class="login-container">
+    <div class="login-card">
+      <h2>Login to kangyestyles Music</h2>
+      <form class="login-form">
+        <input type="email" placeholder="Email Address" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+
+      <div class="or-divider">
+        <span>OR CONTINUE WITH</span>
+      </div>
+
+      <div class="social-buttons">
+        <a href="https://accounts.google.com" class="social-btn google" target="_blank">
+          <i class="fab fa-google"></i>
+          <span>Google</span>
+        </a>
+        <a href="https://login.microsoftonline.com" class="social-btn microsoft" target="_blank">
+          <i class="fab fa-microsoft"></i>
+          <span>Microsoft</span>
+        </a>
+        <a href="https://www.tiktok.com/auth" class="social-btn tiktok" target="_blank">
+          <i class="fab fa-tiktok"></i>
+          <span>TikTok</span>
+        </a>
+        <a href="https://www.facebook.com/login" class="social-btn facebook" target="_blank">
+          <i class="fab fa-facebook-f"></i>
+          <span>Facebook</span>
+        </a>
+        <a href="https://www.instagram.com/accounts/login" class="social-btn instagram" target="_blank">
+          <i class="fab fa-instagram"></i>
+          <span>Instagram</span>
+        </a>
+      </div>
+
+      <div class="extra-links">
+        <a href="forgot-password.html">Forgot Password?</a>
+        <a href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle theme functionality
+    document.getElementById("theme-toggle").addEventListener("click", function() {
+      document.body.classList.toggle("light-mode");
+    });
+  </script>
+</body>
+</html>
